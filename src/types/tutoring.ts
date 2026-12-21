@@ -1,5 +1,5 @@
-export type Category = 'Programing' | 'Math' | 'Science' | 'language' | 'Business';
-export type Day = 'Mon' | 'Tue' | 'Wed' | 'Thu' | 'Fri' | 'Sat' | 'Sun';
+export type Category = 'Programming' | 'Math' | 'Science' | 'Languages' | 'Business';
+export type Day = 'Mon' | 'Tue' | 'Wed' | 'Thu' | 'Fri' | 'Sat';
 
 export type TutorSession = {
     id: number; subject: string; tutor: string; category: Category; description: string;
