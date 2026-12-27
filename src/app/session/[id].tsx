@@ -1,11 +1,14 @@
 import { Stack, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput } from 'react-native';
-import { sessions } from '../../data/sessions';
+import { getSessionById } from '../../services/sessionService';
+import { useBookingStore } from '../../store/bookingStore';
 
 export default function SessionDetails() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const session = sessions.find((s) => String(s.id) === id);
+  const session = getSessionById(id);
+  const bookings = useBookingStore((s) => s.bookings);
+  const addBooking = useBookingStore((s) => s.addBooking);
   const [studentId, setStudentId] = useState('');
   const [topic, setTopic] = useState('');
   const [message, setMessage] = useState('');
@@ -14,12 +17,15 @@ export default function SessionDetails() {
     return <Text style={styles.container}>Session not found.</Text>;
   }
 
+  const booking = bookings.find((b) => b.session_id === session.id);
+
   function handleBook() {
     if (!studentId.trim() || !topic.trim()) {
       setMessage('Please enter your student ID and topic.');
       return;
     }
-    setMessage('Booking form complete. Saving is not connected yet.');
+    addBooking({ session_id: session!.id, student_id: studentId.trim(), topic: topic.trim() });
+    setMessage('');
   }
 
   return (
@@ -33,13 +39,23 @@ export default function SessionDetails() {
       <Text>Seats: {session.seats}</Text>
       <Text>{session.description}</Text>
 
-      <Text style={styles.heading}>Book this session</Text>
-      <TextInput style={styles.input} value={studentId} onChangeText={setStudentId} placeholder="Student ID" />
-      <TextInput style={styles.input} value={topic} onChangeText={setTopic} placeholder="Topic you need help with" />
-      <Pressable style={styles.button} onPress={handleBook}>
-        <Text style={styles.buttonText}>Book</Text>
-      </Pressable>
-      {message ? <Text>{message}</Text> : null}
+      {booking ? (
+        <>
+          <Text style={styles.heading}>You booked this session</Text>
+          <Text>Student ID: {booking.student_id}</Text>
+          <Text>Topic: {booking.topic}</Text>
+        </>
+      ) : (
+        <>
+          <Text style={styles.heading}>Book this session</Text>
+          <TextInput style={styles.input} value={studentId} onChangeText={setStudentId} placeholder="Student ID" />
+          <TextInput style={styles.input} value={topic} onChangeText={setTopic} placeholder="Topic you need help with" />
+          <Pressable style={styles.button} onPress={handleBook}>
+            <Text style={styles.buttonText}>Book</Text>
+          </Pressable>
+          {message ? <Text>{message}</Text> : null}
+        </>
+      )}
     </ScrollView>
   );
 }
