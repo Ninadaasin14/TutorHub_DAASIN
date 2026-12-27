@@ -1,16 +1,13 @@
 import { Link, Stack } from 'expo-router';
-import { useState } from 'react';
 import { FlatList, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SessionCard } from '../components/SessionCard';
-import { sessions } from '../data/sessions';
+import { useSessions } from '../hooks/useSessions';
 import type { Category } from '../types/tutoring';
-import { filterSessions } from '../utils/filterSessions';
+
+const categories: (Category | 'All')[] = ['All', 'Programming', 'Math', 'Science', 'Languages', 'Business'];
 
 export default function Index() {
-  const [query, setQuery] = useState('');
-  const [category, setCategory] = useState<Category | 'All'>('All');
-  const categories: (Category | 'All')[] = ['All', 'Programming', 'Math', 'Science', 'Languages', 'Business'];
-  const filtered = filterSessions(sessions, query, category);
+  const { query, setQuery, category, setCategory, filtered } = useSessions();
 
   return (
     <FlatList
@@ -44,8 +41,6 @@ export default function Index() {
                   key={c}
                   onPress={() => setCategory(c)}
                   style={[styles.chip, active && styles.chipActive]}
-                  accessibilityRole="button"
-                  accessibilityState={{ selected: active }}
                 >
                   <Text style={active && styles.chipTextActive}>{c}</Text>
                 </Pressable>
@@ -63,34 +58,10 @@ export default function Index() {
 }
 
 const styles = StyleSheet.create({
-  input: {
-    backgroundColor: 'white',
-    borderWidth: 1,
-    borderColor: '#d1d5db',
-    borderRadius: 8,
-    padding: 12,
-    margin: 8,
-  },
-  chips: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    marginHorizontal: 4,
-  },
-  chip: {
-    paddingHorizontal: 12,
-    paddingVertical: 6,
-    margin: 4,
-    borderRadius: 16,
-    backgroundColor: '#e5e7eb',
-  },
-  chipActive: {
-    backgroundColor: '#1e1b4b',
-  },
-  chipTextActive: {
-    color: 'white',
-  },
-  count: {
-    marginHorizontal: 8,
-    marginTop: 8,
-  },
+  input: { backgroundColor: 'white', borderWidth: 1, borderColor: '#d1d5db', borderRadius: 8, padding: 12, margin: 8 },
+  chips: { flexDirection: 'row', flexWrap: 'wrap', marginHorizontal: 4 },
+  chip: { paddingHorizontal: 12, paddingVertical: 6, margin: 4, borderRadius: 16, backgroundColor: '#e5e7eb' },
+  chipActive: { backgroundColor: '#1e1b4b' },
+  chipTextActive: { color: 'white' },
+  count: { marginHorizontal: 8, marginTop: 8 },
 });
