@@ -16,15 +16,17 @@ export default function Index() {
     <FlatList
       data={filtered}
       keyExtractor={(item) => String(item.id)}
-renderItem={({ item }) => (
-  <Link
-    href={{ pathname: '/session/[id]' as any, params: { id: String(item.id) } }}
-  >
-    <Pressable>
-      <SessionCard session={item} />
-    </Pressable>
-  </Link>
-)}  keyboardShouldPersistTaps="handled"
+      renderItem={({ item }) => (
+        <Link
+          href={{ pathname: '/session/[id]' as any, params: { id: String(item.id) } }}
+          asChild
+        >
+          <Pressable>
+            <SessionCard session={item} />
+          </Pressable>
+        </Link>
+      )}
+      keyboardShouldPersistTaps="handled"
       ListHeaderComponent={
         <View>
           <Stack.Screen options={{ title: 'Tutoring Sessions' }} />
