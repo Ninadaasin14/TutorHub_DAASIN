@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { FlatList, Pressable, Text, TextInput, View } from 'react-native';
+import { FlatList, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SessionCard } from '../components/SessionCard';
 import { sessions } from '../data/sessions';
 import type { Category } from '../types/tutoring';
@@ -23,11 +23,13 @@ export default function Index() {
             onChangeText={setQuery}
             placeholder="Search subject or tutor"
           />
-          {categories.map((c) => (
-            <Pressable key={c} onPress={() => setCategory(c)}>
-              <Text>{c}</Text>
-            </Pressable>
-          ))}
+          <View style={styles.chips}>
+            {categories.map((c) => (
+              <Pressable key={c} onPress={() => setCategory(c)}>
+                <Text>{c}</Text>
+              </Pressable>
+            ))}
+          </View>
           <Text>{filtered.length} sessions this week</Text>
         </View>
       }
@@ -35,3 +37,10 @@ export default function Index() {
     />
   );
 }
+
+const styles = StyleSheet.create({
+  chips: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+  },
+});
