@@ -1,12 +1,15 @@
 import { useState } from 'react';
-import { FlatList, Text, TextInput, View } from 'react-native';
+import { FlatList, Pressable, Text, TextInput, View } from 'react-native';
 import { SessionCard } from '../components/SessionCard';
 import { sessions } from '../data/sessions';
+import type { Category } from '../types/tutoring';
 import { filterSessions } from '../utils/filterSessions';
 
 export default function Index() {
   const [query, setQuery] = useState('');
-  const filtered = filterSessions(sessions, query, 'All');
+  const [category, setCategory] = useState<Category | 'All'>('All');
+  const categories: (Category | 'All')[] = ['All', 'Programming', 'Math', 'Science', 'Languages', 'Business'];
+  const filtered = filterSessions(sessions, query, category);
 
   return (
     <FlatList
@@ -20,6 +23,11 @@ export default function Index() {
             onChangeText={setQuery}
             placeholder="Search subject or tutor"
           />
+          {categories.map((c) => (
+            <Pressable key={c} onPress={() => setCategory(c)}>
+              <Text>{c}</Text>
+            </Pressable>
+          ))}
           <Text>{filtered.length} sessions this week</Text>
         </View>
       }
