@@ -1,17 +1,13 @@
-import { Text, View, StyleSheet } from "react-native";
+import { FlatList } from 'react-native';
+import { SessionCard } from '../components/SessionCard';
+import { sessions } from '../data/sessions';
 
 export default function Index() {
   return (
-    <View style={styles.container}>
-      <Text>Edit src/app/index.tsx to edit this screen.</Text>
-    </View>
+    <FlatList
+      data={sessions}
+      keyExtractor={(item) => String(item.id)}
+      renderItem={({ item }) => <SessionCard session={item} />}
+    />
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-});
