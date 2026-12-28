@@ -1,6 +1,6 @@
-import { Stack, useLocalSearchParams } from 'expo-router';
+import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, TextInput } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text } from 'react-native';
 import { getSessionById } from '../../services/sessionService';
 import { useBookingStore } from '../../store/bookingStore';
 
@@ -46,17 +46,14 @@ export default function SessionDetails() {
           <Text>Topic: {booking.topic}</Text>
         </>
       ) : (
-        <>
-          <Text style={styles.heading}>Book this session</Text>
-          <TextInput style={styles.input} value={studentId} onChangeText={setStudentId} placeholder="Student ID" />
-          <TextInput style={styles.input} value={topic} onChangeText={setTopic} placeholder="Topic you need help with" />
-          <Pressable style={styles.button} onPress={handleBook}>
-            <Text style={styles.buttonText}>Book</Text>
-          </Pressable>
-          {message ? <Text>{message}</Text> : null}
-        </>
+                <Pressable
+          style={styles.button}
+                    onPress={() => router.push({ pathname: '/book/[id]', params: { id: session.id } })}
+        >
+                    <Text style={styles.buttonText}>Book this session</Text>
+        </Pressable>
       )}
-    </ScrollView>
+        </ScrollView>
   );
 }
 
