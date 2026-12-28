@@ -5,6 +5,8 @@ import { Button, View } from 'react-native';
 export default function BookSessionScreen(){
   const [studentId, setStudentId] = useState('');
   const [idError, setIdError] = useState('');
+  const [topic, setTopic] = useState('');
+const [topicError, setTopicError] = useState('');
 
 function handleSubmit() {
   const validId = /^\d{10}$/.test(studentId);
